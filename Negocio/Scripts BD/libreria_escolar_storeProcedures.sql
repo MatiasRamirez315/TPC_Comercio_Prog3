@@ -1062,3 +1062,66 @@ BEGIN
     ORDER BY m.fecha DESC;
 END
 GO
+
+ALTER PROCEDURE SP_CancelarVenta
+(
+    @id_venta   INT,
+    @id_usuario INT,
+    @motivo     VARCHAR(300)
+)
+AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM ventas WHERE id_venta = @id_venta AND estado = 'CANCELADA')
+    BEGIN
+        RAISERROR('La venta ya está cancelada.', 16, 1);
+        RETURN;
+    END
+
+    DECLARE @total DECIMAL(14,2);
+    SELECT @total = total FROM ventas WHERE id_venta = @id_venta;
+
+    BEGIN TRANSACTION;
+
+    BEGIN TRY
+        UPDATE p
+        SET p.stock_actual = p.stock_actual + vd.cantidad
+        FROM productos p
+        INNER JOIN venta_detalle vd ON vd.id_producto = p.id_producto
+        WHERE vd.id_venta = @id_venta;
+
+        UPDATE ventas SET estado = 'CANCELADA' WHERE id_venta = @id_venta;
+
+        INSERT INTO cancelaciones (tipo, id_referencia, id_usuario, fecha, motivo, total_afectado)
+        VALUES ('VENTA', @id_venta, @id_usuario, GETDATE(), @motivo, @total);
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
+END
+GO
+
+
+CREATE PROCEDURE SP_ListarCancelaciones
+(
+    @tipo VARCHAR(10) = NULL,
+    @top  INT = 50
+)
+AS
+BEGIN
+    SELECT TOP (@top)
+        c.id_cancelacion,
+        c.tipo,
+        c.id_referencia,
+        c.fecha,
+        u.usuario AS usuario,
+        c.motivo,
+        c.total_afectado
+    FROM cancelaciones c
+    INNER JOIN usuarios u ON u.id_usuario = c.id_usuario
+    WHERE (@tipo IS NULL OR c.tipo = @tipo)
+    ORDER BY c.fecha DESC;
+END
+GO

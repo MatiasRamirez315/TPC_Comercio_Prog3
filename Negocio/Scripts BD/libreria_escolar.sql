@@ -173,3 +173,18 @@ GO
 
 CREATE INDEX IX_mov_stock_manual_fecha ON movimientos_stock_manuales(fecha DESC);
 GO
+
+CREATE TABLE cancelaciones (
+    id_cancelacion  INT IDENTITY(1,1) PRIMARY KEY,
+    tipo            VARCHAR(10) NOT NULL CHECK (tipo IN ('VENTA','COMPRA')),
+    id_referencia   INT NOT NULL,
+    id_usuario      INT NOT NULL,
+    fecha           DATETIME NOT NULL DEFAULT GETDATE(),
+    motivo          VARCHAR(300) NOT NULL,
+    total_afectado  DECIMAL(14,2) NOT NULL,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+);
+GO
+
+CREATE INDEX IX_cancelaciones_fecha ON cancelaciones(fecha DESC);
+GO

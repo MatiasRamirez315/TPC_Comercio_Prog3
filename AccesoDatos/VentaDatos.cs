@@ -151,7 +151,7 @@ namespace AccesoDatos
             }
         }
 
-        public void cancelar(int idVenta)
+        public void cancelar(int idVenta, int idUsuario, string motivo)
         {
             AccesoDatos datos = new AccesoDatos();
 
@@ -159,6 +159,8 @@ namespace AccesoDatos
             {
                 datos.setearProcedimiento("SP_CancelarVenta");
                 datos.setearParametro("@id_venta", idVenta);
+                datos.setearParametro("@id_usuario", idUsuario);
+                datos.setearParametro("@motivo", motivo);
                 datos.EjecutarAccion();
             }
             finally

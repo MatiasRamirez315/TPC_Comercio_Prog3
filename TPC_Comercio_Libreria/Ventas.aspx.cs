@@ -19,28 +19,7 @@ namespace TPC_Comercio_Libreria
         {
             if (!IsPostBack)
             {
-                // Cancelar venta (solo admin)
-                if (!string.IsNullOrWhiteSpace(Request.QueryString["cancelar"]))
-                {
-                    if (EsAdmin)
-                    {
-                        try
-                        {
-                            int id = int.Parse(Request.QueryString["cancelar"]);
-                            VentaNegocio negocio = new VentaNegocio();
-                            negocio.cancelar(id);
-                            Session["MensajeExito"] = "Venta cancelada correctamente. El stock fue restaurado.";
-                        }
-                        catch (Exception ex)
-                        {
-                            Session["MensajeExito"] = "Error al cancelar: " + ex.Message;
-                        }
-                    }
-                    Response.Redirect("Ventas.aspx");
-                    return;
-                }
-
-                cargarVentas();
+                lblMensaje.Visible = false;
 
                 if (Session["MensajeExito"] != null)
                 {
@@ -48,6 +27,8 @@ namespace TPC_Comercio_Libreria
                     lblMensaje.Visible = true;
                     Session["MensajeExito"] = null;
                 }
+
+                cargarVentas();
             }
         }
 
@@ -60,6 +41,57 @@ namespace TPC_Comercio_Libreria
             repVentas.DataBind();
 
             msgVacio.Visible = lista.Count == 0;
+        }
+
+        protected void btnConfirmarCancelacion_Click(object sender, EventArgs e)
+        {
+            lblErrorCancelacion.Visible = false;
+
+            if (!EsAdmin)
+            {
+                Response.Redirect("Inicio.aspx");
+                return;
+            }
+
+            string motivo = txtMotivoCancelacion.Text.Trim();
+            if (string.IsNullOrWhiteSpace(motivo))
+            {
+                mostrarErrorCancelacion("Tenés que indicar un motivo para la cancelación.");
+                return;
+            }
+            if (motivo.Length < 5)
+            {
+                mostrarErrorCancelacion("El motivo es demasiado corto. Describí brevemente por qué se cancela la venta.");
+                return;
+            }
+
+            int idVenta;
+            if (string.IsNullOrEmpty(hdnIdVentaCancelar.Value) ||
+                !int.TryParse(hdnIdVentaCancelar.Value, out idVenta))
+            {
+                mostrarErrorCancelacion("No se pudo identificar la venta a cancelar. Cerrá el modal e intentá de nuevo.");
+                return;
+            }
+
+            try
+            {
+                int idUsuario = (int)Session["IDUsuario"];
+                VentaNegocio negocio = new VentaNegocio();
+                negocio.cancelar(idVenta, idUsuario, motivo);
+
+                Session["MensajeExito"] = "Venta #" + idVenta + " cancelada correctamente. El stock fue restaurado.";
+                Response.Redirect("Ventas.aspx");
+            }
+            catch (Exception ex)
+            {
+                mostrarErrorCancelacion("Error al cancelar: " + ex.Message);
+            }
+        }
+
+        private void mostrarErrorCancelacion(string mensaje)
+        {
+            lblErrorCancelacion.Text = mensaje;
+            lblErrorCancelacion.Visible = true;
         }
     }
 }

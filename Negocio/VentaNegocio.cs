@@ -30,10 +30,10 @@ namespace Negocio
             return datos.alta(venta, detalles);
         }
 
-        public void cancelar(int idVenta)
+        public void cancelar(int idVenta, int idUsuario, string motivo)
         {
             VentaDatos datos = new VentaDatos();
-            datos.cancelar(idVenta);
+            datos.cancelar(idVenta, idUsuario, motivo);
         }
     }
 }
