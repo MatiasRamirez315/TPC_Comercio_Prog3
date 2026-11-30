@@ -1125,3 +1125,29 @@ BEGIN
     ORDER BY c.fecha DESC;
 END
 GO
+
+CREATE PROCEDURE SP_ListarVentasCanceladas
+(
+    @top INT = 100
+)
+AS
+BEGIN
+    SELECT TOP (@top)
+        c.id_cancelacion,
+        c.fecha                AS fecha_cancelacion,
+        c.id_referencia        AS id_venta,
+        v.fecha                AS fecha_venta,
+        cl.nombre              AS cliente,
+        u_venta.usuario        AS vendedor_original,
+        c.total_afectado,
+        c.motivo,
+        u_cancel.usuario       AS cancelada_por
+    FROM cancelaciones c
+    INNER JOIN ventas v         ON v.id_venta = c.id_referencia
+    INNER JOIN clientes cl      ON cl.id_cliente = v.id_cliente
+    INNER JOIN usuarios u_venta ON u_venta.id_usuario = v.id_usuario
+    INNER JOIN usuarios u_cancel ON u_cancel.id_usuario = c.id_usuario
+    WHERE c.tipo = 'VENTA'
+    ORDER BY c.fecha DESC;
+END
+GO

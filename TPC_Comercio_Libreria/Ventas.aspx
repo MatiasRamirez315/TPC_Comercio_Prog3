@@ -7,7 +7,14 @@
             <h1>Ventas</h1>
             <p>Historial de ventas registradas</p>
         </div>
-        <a href="VentaForm.aspx" class="btn btn-primary">+ Nueva venta</a>
+        <div class="d-flex gap-2">
+            <asp:PlaceHolder ID="phVentasCanceladas" runat="server">
+                <a href="VentasCanceladas.aspx" class="btn btn-outline-danger">
+                    Ver ventas canceladas
+                </a>
+            </asp:PlaceHolder>
+            <a href="VentaForm.aspx" class="btn btn-primary">+ Nueva venta</a>
+        </div>
     </div>
 
     <asp:Label ID="lblMensaje" runat="server"

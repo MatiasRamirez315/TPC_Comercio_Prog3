@@ -17,6 +17,8 @@ namespace TPC_Comercio_Libreria
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            phVentasCanceladas.Visible = EsAdmin;
+
             if (!IsPostBack)
             {
                 lblMensaje.Visible = false;

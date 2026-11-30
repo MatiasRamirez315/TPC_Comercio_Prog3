@@ -80,10 +80,10 @@
             <span class="menu-title">Usuarios</span>
             <span class="menu-desc">Alta y baja de usuarios del sistema</span>
         </a>
-        <a href="Reportes.aspx" class="menu-card">
-            <span class="menu-icon">📊</span>
-            <span class="menu-title">Reportes</span>
-            <span class="menu-desc">Ventas, ganancias y stock bajo</span>
+        <a href="VentasCanceladas.aspx" class="menu-card">
+            <span class="menu-icon">🚫</span>
+            <span class="menu-title">Ventas canceladas</span>
+            <span class="menu-desc">Historial de anulaciones con motivos</span>
         </a>
     </div>
 </div>

@@ -107,6 +107,7 @@
     <Content Include="VentaDetalle.aspx" />
     <Content Include="VentaForm.aspx" />
     <Content Include="Ventas.aspx" />
+    <Content Include="VentasCanceladas.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -284,6 +285,13 @@
     </Compile>
     <Compile Include="Ventas.aspx.designer.cs">
       <DependentUpon>Ventas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="VentasCanceladas.aspx.cs">
+      <DependentUpon>VentasCanceladas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VentasCanceladas.aspx.designer.cs">
+      <DependentUpon>VentasCanceladas.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
