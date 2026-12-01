@@ -104,6 +104,16 @@ CREATE TABLE compras (
 );
 GO
 
+--se agrega la columna tipo_factura y setea el tipo de factura A en todas
+Alter table compras
+ADD tipo_factura char not null default 'A';
+go
+
+-- se agrega columna fecha_remito, registra la fecha del remito recibido
+Alter table compras
+add fecha_remito date null
+go
+
 -- se agrega campo estado bool no nulo
 Alter table compras
 alter COLUMN estado bit not null

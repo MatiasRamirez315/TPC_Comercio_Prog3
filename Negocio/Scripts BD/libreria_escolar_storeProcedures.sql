@@ -308,17 +308,19 @@ BEGIN
     SELECT
         c.id_compra,
         c.fecha,
+        c.fecha_remito,
         c.id_proveedor,
         p.nombre        AS proveedor,
         c.id_usuario,
         u.usuario       AS usuario,
+        c.tipo_factura,
         c.numero_factura,
         c.total,
         c.estado
     FROM compras c
     INNER JOIN proveedores p ON p.id_proveedor = c.id_proveedor
     INNER JOIN usuarios u    ON u.id_usuario   = c.id_usuario
-    ORDER BY c.fecha DESC
+    ORDER BY c.id_compra DESC;
 END
 GO
 --------------------------------------------------------------------------------------------------
@@ -833,6 +835,26 @@ begin
 end 
 go
 
+ALTER Procedure SP_AgregarCompra
+(
+    @id_proveedor INT,
+    @id_usuario INT,
+    @tipo_factura char(1),
+    @numero_factura VARCHAR(50),
+    @fecha_remito datetime,
+    @total DECIMAL(14,2)
+)
+as
+begin
+    insert into compras (id_proveedor, id_usuario,tipo_factura, fecha, fecha_remito, numero_factura, total, estado)
+    values (@id_proveedor, @id_usuario,@tipo_factura, GETDATE() ,@fecha_remito, @numero_factura, @total, 1);
+
+    select SCOPE_IDENTITY() as id_compra;
+end 
+go
+
+
+
 Create PRocedure SP_ObtenerCompra
 (
     @id_compra INT
@@ -857,6 +879,8 @@ begin
         p.cuit,
         p.nombre as nombre_proveedor,
         c.fecha,
+        c.fecha_remito,
+        c.tipo_factura,
         c.numero_factura,
         c.total,
         c.estado

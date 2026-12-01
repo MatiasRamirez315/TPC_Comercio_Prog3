@@ -60,6 +60,15 @@ namespace TPC_Comercio_Libreria
         protected global::System.Web.UI.WebControls.Label lblCuit;
 
         /// <summary>
+        /// Control lblTipoFactura.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTipoFactura;
+
+        /// <summary>
         /// Control lblNumeroFactura.
         /// </summary>
         /// <remarks>
@@ -67,6 +76,15 @@ namespace TPC_Comercio_Libreria
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblNumeroFactura;
+
+        /// <summary>
+        /// Control lblFechaRemito.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblFechaRemito;
 
         /// <summary>
         /// Control lblTotal.

@@ -87,6 +87,15 @@ namespace TPC_Comercio_Libreria
         protected global::System.Web.UI.WebControls.TextBox txtPorcentajeGanancia;
 
         /// <summary>
+        /// Control ddlTipoFactura.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlTipoFactura;
+
+        /// <summary>
         /// Control txtNumeroFactura.
         /// </summary>
         /// <remarks>
@@ -94,6 +103,15 @@ namespace TPC_Comercio_Libreria
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtNumeroFactura;
+
+        /// <summary>
+        /// Control txtFechaRemito.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtFechaRemito;
 
         /// <summary>
         /// Control imgProducto.

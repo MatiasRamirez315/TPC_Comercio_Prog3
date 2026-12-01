@@ -46,12 +46,14 @@ namespace TPC_Comercio_Libreria
             lblEstado.Text = Convert.ToBoolean(compra.Estado) 
                                     ? "<span class='badge bg-success'>Recibido</span>"
                                     : "<span class='badge bg-danger'>Cancelado</span>";
+            lblFechaRemito.Text = compra.FechaRemito.ToString("dd/MM/yyyy");
             Proveedor aux = new Proveedor();
             ProveedorNegocio proveedorNegocio = new ProveedorNegocio();
             aux = proveedorNegocio.listarPorId(compra.IDProveedor.IDProveedor);
 
             lblProveedor.Text = aux.Nombre; 
             lblCuit.Text = compra.IDProveedor.Cuit;
+            lblTipoFactura.Text = compra.TipoFactura.ToString();
             lblNumeroFactura.Text = compra.NumeroFactura;
             lblTotal.Text = compra.Total.ToString("C");
             lblTotalProd.Text = compra.Total.ToString("");

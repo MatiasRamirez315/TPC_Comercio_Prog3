@@ -41,7 +41,7 @@
                         <ItemTemplate>
                             <tr>
                                 <td><%# Eval("IDCompra") %></td>
-                                <td><%# Eval("NumeroFactura") %></td>
+                                <td><%# Eval("TipoFactura") %>-<%# Eval("NumeroFactura") %></td>
                                 <td><%# Eval("Fecha", "{0:dd/MM/yyyy HH:mm}") %></td>
                                 <td><%# Eval("NombreProveedor") %></td>
                                 <td class="text-end">$ <%# Eval("Total", "{0:N2}") %></td>

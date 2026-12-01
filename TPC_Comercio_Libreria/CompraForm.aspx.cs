@@ -33,6 +33,8 @@ namespace TPC_Comercio_Libreria
                     CargarProveedores();
 
                     PrecargarNuevoIngreso();
+
+
                     //CargarDatosProducto();
 
                 }
@@ -309,28 +311,40 @@ namespace TPC_Comercio_Libreria
         {
             lblError.Text = "";
 
+            string TipoFactura = ddlTipoFactura.SelectedValue;
+            if (string.IsNullOrWhiteSpace(TipoFactura))
+            {
+                lblError.Text = "Seleccione el tipo de factura (A,B,C)";
+                lblError.Visible = true;
+                return;
+            }
+
             string numeroFactura = txtNumeroFactura.Text.Trim();
             if (string.IsNullOrWhiteSpace(numeroFactura))
             {
                 lblError.Text = "ingrese un numero de facutra";
+                lblError.Visible = true;
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(ddlProducto.SelectedValue) || string.IsNullOrWhiteSpace(ddlProveedor.SelectedValue))
             {
                 lblError.Text = "por favor seleccione un producto y un proveedor";
+                lblError.Visible = true;
                 return;
             }
 
             if (!int.TryParse(txtCantidad.Text, out int cantidad) || cantidad <= 0)
             {
                 lblError.Text = "Ingrese una cantidad mayor a 0";
+                lblError.Visible = true;
                 return;
             }
 
             if (!decimal.TryParse(txtPrecioCompraUltimo.Text, out decimal precio) || precio <= 0)
             {
                 lblError.Text = "Ingrese un precio mayor a 0";
+                lblError.Visible = true;
                 return;
             }
 
@@ -341,15 +355,30 @@ namespace TPC_Comercio_Libreria
                 if (!decimal.TryParse(PorcGanancia, out porcentajeGanancia) || porcentajeGanancia < 0)
                 {
                     lblError.Text = "ingrese un porcentaje valido";
+                    lblError.Visible = true;
                     return;
                 }
+            }
+
+            if(!DateTime.TryParse(txtFechaRemito.Text, out DateTime FechaRemito))
+            {
+                lblError.Text = "Ingrese una fecha de remito valida";
+                lblError.Visible = true;
+                return;
+            }
+
+            if (FechaRemito > DateTime.Today)
+            {
+                lblError.Text = "La fecha del comprobante no puede ser futura";
+                lblError.Visible = true;
+                return;
             }
 
             int idProducto = int.Parse(ddlProducto.SelectedValue);
             int idProveedor = int.Parse(ddlProveedor.SelectedValue);
 
             Compra compra = new Compra();
-
+            
             compra.IDProveedor = new Proveedor { IDProveedor = idProveedor };
 
             int idUsuario = Convert.ToInt32(Session["IDUsuario"]);
@@ -358,6 +387,8 @@ namespace TPC_Comercio_Libreria
             Usuario usuarioCompra = negocioUsuario.listarPorId(idUsuario);
 
             compra.IDUsuario = usuarioCompra;
+            compra.TipoFactura = char.Parse(TipoFactura);
+            compra.Fecha = FechaRemito;
             compra.NumeroFactura = numeroFactura;
             compra.Total = cantidad * precio;
 
@@ -385,10 +416,12 @@ namespace TPC_Comercio_Libreria
                 negocioProveedor.AsociarProductoProveedor(idProducto, idProveedor);
             }
 
+            ddlTipoFactura.SelectedIndex = 0;
             txtNumeroFactura.Text = "";
             txtCantidad.Text = "";
             txtPrecioCompraUltimo.Text = "";
             txtPorcentajeGanancia.Text = "";
+            txtFechaRemito.Text = "";
 
             Response.Redirect("Compras.aspx");
         }

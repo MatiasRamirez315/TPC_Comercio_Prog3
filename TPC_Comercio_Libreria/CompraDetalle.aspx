@@ -39,7 +39,13 @@
             <div class="col-md-6">
                 <label class="form-label">Nº de factura</label>
                 <div>
-                    <asp:Label ID="lblNumeroFactura" runat="server" />
+                    <asp:Label ID="lblTipoFactura" runat="server" />-<asp:Label ID="lblNumeroFactura" runat="server" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Fecha remito</label>
+                <div>
+                    <asp:Label ID="lblFechaRemito" runat="server"></asp:Label>
                 </div>
             </div>
             <div class="col-md-6">

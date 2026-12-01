@@ -22,7 +22,10 @@ namespace AccesoDatos
                 {
                     Compra aux = new Compra();
                     aux.IDCompra = (int)datos.Lector["id_compra"];
-                    aux.Fecha = (DateTime)datos.Lector["fecha"];
+                    aux.Fecha = datos.Lector["fecha"] != DBNull.Value 
+                        ? Convert.ToDateTime(datos.Lector["fecha"])
+                        : DateTime.MinValue;
+                    aux.TipoFactura = Convert.ToChar(datos.Lector["tipo_factura"]);
                     aux.NumeroFactura = datos.Lector["numero_factura"].ToString();
                     
 
@@ -82,6 +85,8 @@ namespace AccesoDatos
                 datos.setearProcedimiento("SP_AgregarCompra");
                 datos.setearParametro("@id_proveedor", compra.IDProveedor.IDProveedor);
                 datos.setearParametro("@id_usuario", compra.IDUsuario.IDUsuario);
+                datos.setearParametro("@tipo_factura", compra.TipoFactura);
+                datos.setearParametro("@fecha_remito", compra.Fecha);
                 datos.setearParametro("@numero_factura", compra.NumeroFactura);
                 datos.setearParametro("@total", compra.Total);
                 datos.ejecutarLectura();
@@ -148,8 +153,14 @@ namespace AccesoDatos
                     compra.IDProveedor = new Proveedor();
                     compra.IDProveedor.IDProveedor = (int)datos.Lector["id_proveedor"];
                     compra.NombreProveedor = datos.Lector["nombre_proveedor"].ToString();
-                    compra.Fecha = (DateTime)datos.Lector["fecha"];
+                    compra.Fecha = datos.Lector["fecha"] != DBNull.Value
+                        ? Convert.ToDateTime(datos.Lector["fecha"])
+                        : DateTime.MinValue;
+                    compra.FechaRemito = datos.Lector["fecha_remito"] != DBNull.Value
+                        ? Convert.ToDateTime(datos.Lector["fecha_remito"])
+                        : DateTime.MinValue;
                     compra.IDProveedor.Cuit = datos.Lector["cuit"].ToString();
+                    compra.TipoFactura = Convert.ToChar(datos.Lector["tipo_factura"]);
                     compra.NumeroFactura = datos.Lector["numero_factura"].ToString();
                     compra.Total = (decimal)datos.Lector["total"];
                     compra.Estado = (bool)datos.Lector["estado"];
